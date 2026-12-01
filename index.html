@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Vitrovex — Pellicules miroir pour fenêtres</title>
+<meta name="description" content="Vitrovex pose des pellicules miroir sur vos fenêtres : intimité le jour, vue intacte de l’intérieur et environ 80 % de chaleur en moins. Pose intérieure ou extérieure.">
+<link rel="canonical" href="https://emdteamdev.github.io/vitrovex-demo/">
+<meta property="og:title" content="Vitrovex — Pellicules miroir pour fenêtres">
+<meta property="og:description" content="Vous voyez dehors. Dehors ne voit que le ciel. Pellicules réfléchissantes, environ 80 % de chaleur en moins.">
+<meta property="og:url" content="https://emdteamdev.github.io/vitrovex-demo/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://emdteamdev.github.io/vitrovex-demo/img/og-vitrovex.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070c1c">
+<link rel="icon" href="img/logo-vitrovex-clair.png">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Red+Hat+Mono:wght@400;500&family=Inter:wght@500;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Vitrovex","description":"Pose de pellicules miroir réfléchissantes sur fenêtres : intimité et réduction de chaleur d’environ 80 %.","slogan":"Pellicules architecturales","makesOffer":{"@type":"Offer","itemOffered":{"@type":"Service","name":"Pose de pellicule miroir pour fenêtres"}}}</script>
+<style>
+:root{--soft:cubic-bezier(.16,1,.3,1);--nuit:#070c1c;--marine:#101a38;--encre:#1d2b55;--bleu:#5d82b8;--ciel:#a9c4ea;--glace:#e3ecf9;--blanc:#f5f8fd;--t:"Montserrat",system-ui,sans-serif;--m:"Red Hat Mono",ui-monospace,monospace;--e:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--nuit);color:var(--blanc);font:400 17px/1.6 var(--t);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--ciel);outline-offset:4px}
+.w{width:min(1240px,100% - 48px);margin-inline:auto}
+.mono{font:500 11px/1 var(--m);letter-spacing:.24em;text-transform:uppercase}
+h1,h2,h3{font-weight:200;letter-spacing:-.01em;line-height:1.02}
+h1 b,h2 b{font-weight:200;color:var(--ciel)}
+/* Chrome brossé : reflet métallique dans les grands titres */
+.chrome{background:linear-gradient(100deg,#fff 0%,#dfe8f6 30%,#8fa9d3 46%,#fff 54%,#c9d7ee 70%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s var(--e) infinite}
+@keyframes sheen{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
+
+/* Boutons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:16px;min-height:56px;padding:0 10px 0 28px;border-radius:999px;border:0;color:var(--marine);font:600 14px/1 var(--t);letter-spacing:.06em;cursor:pointer;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#fff,#dfe7f4);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(16,26,56,.15),0 18px 40px -16px rgba(169,196,234,.55);transition:transform .35s var(--e),box-shadow .35s var(--e)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.95) 48%,rgba(169,196,234,.6) 52%,transparent 70%);transform:translateX(-120%);transition:transform 1s var(--e)}
+.btn i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--marine);color:#fff;transition:background .3s}
+.btn i svg{width:16px;height:16px;transition:transform .45s var(--e)}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 24px 50px -16px rgba(169,196,234,.75)}.btn:hover::before{transform:translateX(120%)}.btn:hover i{background:var(--bleu)}.btn:hover i svg{transform:translateX(3px)}
+.btn:active{transform:scale(.98)}
+.btn.hot{min-height:60px;padding-left:30px;font-size:15px;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.75),0 0 0 6px rgba(169,196,234,.18),0 14px 44px -10px rgba(169,196,234,.75)}
+.btn.hot::before{animation:shine 3.6s var(--e) 1.2s infinite}
+@keyframes shine{0%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
+.rm .btn.hot::before{animation:none}
+.btn.sm{min-height:46px;padding:0 6px 0 22px;font-size:13px;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.6)}.btn.sm i{width:34px;height:34px}
+.lnk{display:inline-flex;align-items:center;min-height:56px;font:500 14px/1 var(--t);letter-spacing:.06em}
+.lnk span{padding-bottom:6px;background:linear-gradient(90deg,var(--ciel),var(--bleu)) left bottom/100% 1px no-repeat;transition:background-size .5s var(--e)}
+.lnk:hover span{background-size:30% 1px}
+
+header{position:fixed;inset:0 0 auto;z-index:50;padding:18px 0;transition:background .4s,padding .4s,box-shadow .4s}
+header.scrolled{background:rgba(7,12,28,.95);padding:10px 0;box-shadow:0 1px 0 rgba(169,196,234,.14)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header img{height:62px;width:auto;transition:height .4s var(--e)}
+header.scrolled img{height:50px}
+
+/* Le moment : la pellicule se pose au rythme du défilement, puis on entre */
+.scrolly{position:relative;height:340svh}
+.hero{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;background:var(--nuit)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:50% 46%;will-change:transform}
+.inside{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.18);will-change:transform,opacity}
+.flash{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 46%,rgba(235,243,255,.9),rgba(169,196,234,.35) 50%,transparent 80%);opacity:0;pointer-events:none}
+.veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 55% at 50% 78%,rgba(7,12,28,.72),rgba(7,12,28,.25) 70%,transparent),linear-gradient(0deg,rgba(7,12,28,.8),transparent 42%),linear-gradient(180deg,rgba(7,12,28,.55),transparent 22%)}
+.say{position:absolute;top:0;bottom:clamp(96px,15svh,160px);left:50%;transform:translateX(-50%);width:min(900px,calc(100% - 48px));text-align:center;pointer-events:none}
+.say>div.mid{bottom:auto;top:calc(50% + clamp(48px,7.5svh,80px));transform:translateY(-50%)}
+.say p{margin-inline:auto}.say .cta{justify-content:center}
+.say>div{position:absolute;left:0;right:0;bottom:0;pointer-events:none;visibility:hidden;transition:visibility 0s .6s}
+.say>div.on{pointer-events:auto;visibility:visible;transition:none}
+/* Mots qui montent dans leur masque, l'un après l'autre */
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.wd>span{display:inline-block;opacity:0;transform:translate3d(0,72%,0);will-change:transform,opacity;transition:transform 1.4s var(--soft) calc(var(--i,0)*38ms),opacity 1.1s var(--soft) calc(var(--i,0)*38ms)}
+.in .wd>span,.on .wd>span{transform:none;opacity:1}
+.say .wd{padding-bottom:.12em;margin-bottom:-.12em}
+.say .wd>span{opacity:1;transform:translate3d(0,115%,0)}
+.say .on .wd>span{transform:none;transition:transform 1.05s cubic-bezier(.19,1,.22,1) calc(.28s + var(--i,0)*62ms)}
+.say h1 b .wd>span,.say h2 b .wd>span{transform:translate3d(0,115%,0) skewY(4deg)}
+.say .on h1 b .wd>span,.say .on h2 b .wd>span{transform:none}
+.say .brand{transition:opacity 1s var(--soft) .1s,transform 1.3s cubic-bezier(.19,1,.22,1) .1s}
+.say>div:not(.on) .brand{opacity:0;transform:translate3d(0,-30px,0) scale(.96);transition:opacity .35s ease,transform .45s ease}
+.say>div:not(.on) .wd>span{transform:translate3d(0,-115%,0);transition:transform .42s cubic-bezier(.55,0,.8,.2) calc(var(--i,0)*22ms)}
+.fx{opacity:0;transform:translate3d(0,14px,0);transition:opacity 1.2s var(--soft) var(--fd,.25s),transform 1.4s var(--soft) var(--fd,.25s)}
+.on .fx{transition-delay:calc(var(--fd,.25s) + .3s)}
+.in .fx,.on .fx{opacity:1;transform:none}
+.say>div:not(.on) .fx{opacity:0;transform:translate3d(0,-8px,0);transition:opacity .35s ease,transform .45s ease}
+.kx{display:inline-block;clip-path:inset(0 100% 0 0);transition:clip-path 1.4s var(--soft) .1s}
+.in .kx,.on .kx{clip-path:inset(0 0 0 0)}
+.say>div:not(.on) .kx{clip-path:inset(0 0 0 100%);transition:clip-path .35s}
+.rm .wd>span,.rm .fx,.rm .kx{transform:none!important;opacity:1!important;clip-path:none!important;transition:none!important}
+.say h1,.say h2{font-size:clamp(42px,6.2vw,100px);margin:20px 0 18px}
+.say .mono{display:inline-flex}
+.say .brand{--h:clamp(96px,12.5vw,200px);display:flex;align-items:center;justify-content:center;height:var(--h);margin:0 auto 10px}
+.say .brand canvas{display:block;flex:none;width:calc(var(--h) * 1.1);height:calc(var(--h) * 1.18);margin:0 calc(var(--h) * .22) 0 0;transform:translateY(-3%)}
+.say .brand .mot{flex:none;height:100%;width:auto;filter:drop-shadow(0 6px 30px rgba(7,12,28,.6))}
+.say .brand .plat{display:none;height:100%;width:auto}
+.say .brand.no3d canvas,.say .brand.no3d .mot{display:none}.say .brand.no3d .plat{display:block}
+.say .mono{max-width:none;white-space:nowrap}
+.say p{color:#d6dfee;font-size:clamp(16px,1.4vw,19px);max-width:42ch}
+.say .num{display:block;font-size:clamp(96px,14vw,210px);line-height:.85;letter-spacing:-.05em}
+.say .num sup{font-size:.28em;letter-spacing:0;vertical-align:top;position:relative;top:.32em;-webkit-text-fill-color:var(--ciel)}
+.say .cta{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:26px}
+.prog{position:absolute;left:max(24px,calc((100vw - 1240px)/2));right:max(24px,calc((100vw - 1240px)/2));bottom:clamp(30px,5svh,52px);display:flex;align-items:center;gap:18px}
+.prog .bar{flex:1;height:1px;background:rgba(255,255,255,.25);position:relative}
+.prog .bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--ciel),#fff);transform-origin:left;transform:scaleX(var(--k,0))}
+.prog .bar b{position:absolute;top:-3px;width:7px;height:7px;margin-left:-3px;background:#fff;transform:rotate(45deg);left:calc(var(--k,0)*100%)}
+.prog .ticks{position:absolute;inset:0}.prog .ticks i{position:absolute;top:-4px;width:1px;height:9px;background:rgba(255,255,255,.5);transform:none}
+.prog>span{color:rgba(255,255,255,.55);transition:color .3s}
+.prog>span.on{color:#fff}
+.hint{position:absolute;right:max(24px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);writing-mode:vertical-rl;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:14px;transition:opacity .5s}
+.hint::after{content:"";width:1px;height:46px;background:linear-gradient(#fff,transparent);animation:drop 1.8s var(--e) infinite;transform-origin:top}
+@keyframes drop{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.loading{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:34px;background:var(--nuit);transition:opacity .8s,visibility .8s;z-index:4}
+.loading.done{opacity:0;visibility:hidden}
+.loading img{height:clamp(70px,9vw,120px);width:auto;animation:fade 1.2s var(--e) both}@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.loading div{width:160px;height:1px;background:rgba(255,255,255,.15);position:relative}.loading div i{position:absolute;inset:0;background:var(--ciel);transform-origin:left;transform:scaleX(var(--l,0));transition:transform .2s}
+
+/* Un seul bloc : fond continu, montants verticaux, jonctions en verre */
+.flow{position:relative;z-index:2;box-shadow:0 -1px 0 rgba(169,196,234,.25);
+  background:linear-gradient(180deg,#070c1c 0,#0a1230 38%,#0d1736 62%,#0a1230 82%,#060a18 100%)}
+.flow::before{content:"";position:absolute;top:0;bottom:0;left:max(24px,calc((100vw - 1240px)/2));right:max(24px,calc((100vw - 1240px)/2));pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(169,196,234,.06) 0 1px,transparent 1px calc(100% / 6)),linear-gradient(90deg,transparent calc(100% - 1px),rgba(169,196,234,.06) 0)}
+.flow>section{position:relative;z-index:1;background:none}
+.flow>section+section::before{content:"";position:absolute;top:0;left:max(24px,calc((100vw - 1240px)/2));right:max(24px,calc((100vw - 1240px)/2));height:1px;
+  background:linear-gradient(90deg,transparent,rgba(169,196,234,.55) 20%,#fff 50%,rgba(169,196,234,.55) 80%,transparent);box-shadow:0 0 22px 1px rgba(169,196,234,.35);
+  transform:scaleX(0);transition:transform 1.6s var(--e)}
+.flow>section+section::after{content:"";position:absolute;top:1px;left:0;right:0;height:min(220px,24vw);pointer-events:none;z-index:-1;
+  background:radial-gradient(60% 100% at 50% 0,rgba(169,196,234,.09),transparent 70%);opacity:0;transition:opacity 1.6s var(--e) .3s}
+.flow>section.lit::before{transform:scaleX(1)}.flow>section.lit::after{opacity:1}
+.rm .flow>section::before{transform:none}.rm .flow>section::after{opacity:1}
+footer{position:relative;z-index:2}
+footer::before{content:"";position:absolute;top:0;left:max(24px,calc((100vw - 1240px)/2));right:max(24px,calc((100vw - 1240px)/2));height:1px;background:linear-gradient(90deg,transparent,rgba(169,196,234,.4),transparent)}
+
+/* Sections */
+section.s{position:relative;padding:clamp(72px,9vw,130px) 0}
+[data-r]:not([data-split]):not(.pane){opacity:0;transform:translate3d(0,22px,0);transition:opacity 1.3s var(--soft),transform 1.5s var(--soft);transition-delay:var(--d,0s)}[data-r].in:not(#_){opacity:1;transform:none}
+.rm [data-r]{opacity:1!important;transform:none!important}
+[data-par]{will-change:transform}.rm .chrome{animation:none}
+h2.t{font-size:clamp(36px,5vw,70px)}
+.lead{color:#c3cde0;font-size:clamp(16px,1.4vw,19px);max-width:46ch}
+
+/* Trois faits = trois vitres : la pellicule descend sur chacune */
+.panes-h{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(28px,4vw,48px)}
+.panes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,.9vw,14px);height:min(80svh,760px);padding:clamp(8px,.9vw,14px);background:#03060f;box-shadow:0 0 0 1px rgba(169,196,234,.18),0 80px 140px -70px #000}
+.pane{position:relative;overflow:hidden;isolation:isolate;background:#0b1226}
+.pane .img{position:absolute;inset:-6% 0;background-size:auto 128%;background-repeat:no-repeat;transform:scale(1.12);transition:transform 2.2s var(--e)}
+.pane:nth-child(1) .img{background-image:url(img/apres.jpg);background-position:26% 78%}
+.pane:nth-child(2) .img{background-image:url(img/apres.jpg);background-position:64% 78%}
+.pane:nth-child(3) .img{background-image:url(img/interieur.jpg);background-position:44% 40%}
+.pane .film{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(214,228,248,.16),rgba(93,130,184,.2) 45%,rgba(16,26,56,.1));clip-path:inset(0 0 100% 0);transition:clip-path 1.6s cubic-bezier(.7,0,.2,1) var(--d,0s)}
+.pane .film::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#8fa9d3,#fff,#c9d7ee,#fff,#8fa9d3);box-shadow:0 0 22px 4px rgba(220,232,250,.7);opacity:1;transition:opacity .4s calc(var(--d,0s) + 1.5s)}
+.pane.in .film{clip-path:inset(0)}.pane.in .film::after{opacity:0}
+.pane.in .img{transform:scale(1)}
+.pane::after{content:"";position:absolute;inset:-30% -80%;z-index:2;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.22) 49%,rgba(255,255,255,.05) 53%,transparent 58%);transform:translateX(-60%);transition:transform 1.6s var(--e);pointer-events:none}
+.pane:hover::after{transform:translateX(60%)}
+.pane .shade{position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,rgba(5,8,20,.92) 0%,rgba(5,8,20,.55) 36%,transparent 62%)}
+.pane .heat{position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(240,150,70,.5),rgba(240,150,70,.12) 45%,transparent 70%);transition:opacity 1.6s var(--e) calc(var(--d,0s) + .6s)}
+.pane.in .heat{opacity:.18}
+.pane .txt{position:absolute;left:clamp(18px,2.2vw,34px);right:clamp(18px,2.2vw,34px);bottom:clamp(22px,2.6vw,40px);z-index:3}
+.pane .mono{color:var(--ciel)}
+.pane strong{display:block;font-weight:200;font-size:clamp(44px,5.2vw,86px);line-height:.95;letter-spacing:-.035em;margin:16px 0 14px}
+.pane p{color:#cdd7e8;font-size:15px;max-width:28ch}
+.pane .n{position:absolute;top:clamp(18px,2.2vw,30px);right:clamp(18px,2.2vw,30px);z-index:3;color:rgba(255,255,255,.7)}
+.rm .pane .film{clip-path:inset(0)}.rm .pane .img{transform:none}
+
+/* Avant / après */
+.aa .top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.cmp{--p:50%;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 1px rgba(169,196,234,.22),0 80px 120px -60px #000}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .apres{clip-path:inset(0 0 0 var(--p))}
+.cmp .ln{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:linear-gradient(#fff,var(--ciel),#fff)}
+.cmp .knob{position:absolute;top:50%;left:var(--p);width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;color:var(--marine);background:linear-gradient(160deg,#fff,#c9d8f0);box-shadow:inset 0 1px 0 #fff,0 14px 40px rgba(0,0,0,.45);transition:transform .3s var(--e)}
+.cmp.drag .knob{transform:scale(.9)}
+.cmp .tag{position:absolute;top:18px;padding:10px 14px;border-radius:999px;background:rgba(7,12,28,.8);color:#fff}
+.cmp .tag.l{left:18px}.cmp .tag.r{right:18px;background:#fff;color:var(--marine)}
+.cmp input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.note{margin-top:14px;font-size:13px;color:#8392ad}
+
+/* Pose : coupe de fenêtre, la pellicule glisse d'une face à l'autre */
+.pose-h{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:clamp(30px,4vw,52px)}
+.cut{position:relative;background:#070c1c;box-shadow:0 0 0 1px rgba(169,196,234,.2),0 80px 140px -70px #000;overflow:hidden}
+.plan{display:block;width:100%;height:auto}
+.plan path{fill:none;stroke-width:2.5;stroke-linecap:round}
+.plan .look,.plan .look2,.plan .ray{stroke-dasharray:14 12;animation:flow 1.6s linear infinite}
+.plan .look3{animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-52}}
+.plan .sun{transform-origin:1060px 110px;animation:pulse 4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.06)}}
+.plan .film{transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
+.cut[data-side=ext] .plan .film{transform:translateX(32px)}
+.zone{position:absolute;top:22px;color:#fff}.zone.l{left:24px}.zone.r{right:24px;color:var(--marine)}
+.cut-ui{position:absolute;left:0;right:0;bottom:clamp(14px,2.4vw,28px);display:flex;justify-content:center;padding:0 12px}
+.sw{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:999px;background:rgba(7,12,28,.88);box-shadow:inset 0 0 0 1px rgba(169,196,234,.28),0 20px 50px -20px #000}
+.sw::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:linear-gradient(180deg,#fff,#d6e2f3);transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.cut[data-side=ext] .sw::before{transform:translateX(100%)}
+.sw button{position:relative;min-height:46px;padding:0 clamp(14px,2vw,26px);border:0;background:none;border-radius:999px;font:600 13px/1 var(--t);letter-spacing:.03em;color:#c3cde0;cursor:pointer;transition:color .5s;white-space:nowrap}
+.cut[data-side=int] .sw button[data-s=int],.cut[data-side=ext] .sw button[data-s=ext]{color:var(--marine)}
+.legend{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px clamp(20px,3vw,40px);margin-top:22px;color:#c3cde0;font-size:15px}
+.legend li{display:flex;gap:12px;align-items:baseline}
+.legend i{flex:none;width:26px;height:0;border-top:2px dashed #fff;transform:translateY(-4px)}.legend .k2{border-color:#dfe8f6;border-top-style:dotted}.legend .k3{border-color:#f3b26a}
+.rm .plan *{animation:none!important}
+
+.steps3{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(20px,3vw,36px);position:relative}
+.steps3 li{--f:0;position:relative;padding-top:clamp(22px,2.4vw,34px)}
+.steps3 li::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:rgba(169,196,234,.2)}
+.steps3 li::after{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,#fff,var(--ciel));box-shadow:0 0 16px rgba(220,232,250,.6);transform-origin:left;transform:scaleX(var(--f))}
+/* Chiffres en contour qui se remplissent de chrome du haut vers le bas, comme la pellicule */
+.steps3 .num{position:relative;display:block;font:200 clamp(88px,10vw,168px)/.86 var(--t);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(169,196,234,.45)}
+.steps3 .num::after{content:attr(data-n);position:absolute;inset:0;-webkit-text-stroke:0;color:transparent;
+  background:linear-gradient(180deg,#fff 0%,#dfe8f6 30%,#8fa9d3 52%,#fff 70%,#c9d7ee 100%);-webkit-background-clip:text;background-clip:text;
+  clip-path:inset(0 0 calc(100% - var(--f) * 100%) 0)}
+.steps3 h3{font-size:clamp(22px,2.1vw,30px);font-weight:300;margin:clamp(14px,1.6vw,22px) 0 8px;opacity:calc(.4 + var(--f) * .6);transform:translateY(calc((1 - var(--f)) * 10px))}
+.steps3 p{color:#aebad1;font-size:15.5px;max-width:30ch;opacity:calc(.3 + var(--f) * .7)}
+.rm .steps3 li{--f:1!important}
+.faq2{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,3vw,48px);margin-top:clamp(40px,5vw,64px)}
+.faq2 details:last-of-type{border-bottom:1px solid rgba(169,196,234,.2)}.faq2 details{border-bottom:1px solid rgba(169,196,234,.2)}
+details{border-top:1px solid rgba(169,196,234,.2);padding:20px 0}
+summary{list-style:none;display:flex;justify-content:space-between;gap:20px;cursor:pointer;font:300 clamp(17px,1.6vw,21px)/1.35 var(--t)}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:200 30px/.8 var(--t);color:var(--ciel);transition:transform .4s var(--e)}details[open] summary::after{transform:rotate(45deg)}
+details p{color:#aebad1;margin-top:12px;font-size:15.5px}
+
+/* Soumission */
+.devis{overflow:hidden}
+.devis .bg{position:absolute;inset:-12% 0;background:url(img/apres.jpg) center/cover;opacity:.32}
+.devis .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a1230,rgba(10,18,48,0) 30%,rgba(6,10,24,0) 70%,#060a18),linear-gradient(90deg,rgba(7,12,28,.9) 20%,rgba(7,12,28,.4))}
+.q-wrap{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.q-side{position:sticky;top:110px}
+.q-vis{--k:0;position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(169,196,234,.22),0 50px 90px -50px #000}
+.q-vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.q-vis .ap{clip-path:inset(0 0 calc(100% - var(--k) * 100%) 0);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+.q-vis .edge{position:absolute;left:0;right:0;height:3px;top:calc(var(--k) * 100% - 1px);background:linear-gradient(90deg,#8fa9d3,#fff,#c9d7ee,#fff,#8fa9d3);box-shadow:0 0 22px 4px rgba(220,232,250,.7);transition:top 1.2s cubic-bezier(.7,0,.2,1),opacity .4s;opacity:calc(1 - var(--done,0))}
+.q-pct{position:absolute;left:14px;bottom:14px;padding:9px 12px;border-radius:999px;background:rgba(7,12,28,.82);color:#fff}
+.q-sum{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:0}
+.q-sum li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid rgba(169,196,234,.14)}
+.q-sum .mono{color:#8b98b2}.q-sum b{font-weight:400;color:#fff;text-align:right;transition:color .4s}
+.q-sum li.set b{animation:pop .6s var(--soft)}@keyframes pop{0%{opacity:0;transform:translateY(6px)}}
+.q{position:relative;padding:clamp(22px,3vw,42px);border-radius:14px;background:linear-gradient(160deg,rgba(24,36,74,.94),rgba(10,16,36,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(169,196,234,.2),0 60px 100px -50px #000;overflow:hidden}
+.q-top{display:flex;align-items:center;gap:18px;margin-bottom:26px}.q-top .mono{color:var(--ciel);white-space:nowrap}.q-top b{color:#fff}
+.q-bar{flex:1;height:2px;background:rgba(169,196,234,.18);border-radius:2px;overflow:hidden}
+.q-bar i{display:block;height:100%;width:calc(var(--k,.25) * 100%);background:linear-gradient(90deg,var(--ciel),#fff);box-shadow:0 0 12px rgba(220,232,250,.8);transition:width .9s var(--soft)}
+.q-step{border:0;padding:0;margin:0;display:none}
+.q-step.on{display:block;animation:stepIn .7s var(--soft)}
+.q-step.back.on{animation-name:stepBack}
+@keyframes stepIn{from{opacity:0;transform:translate3d(36px,0,0)}}@keyframes stepBack{from{opacity:0;transform:translate3d(-36px,0,0)}}
+.q-step legend{font:200 clamp(28px,2.8vw,40px)/1.1 var(--t);letter-spacing:-.01em;margin-bottom:22px;padding:0}
+.chips{display:grid;gap:12px}.chips.two{grid-template-columns:1fr 1fr}
+.chip{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;padding:16px 20px;border-radius:12px;border:1px solid rgba(169,196,234,.24);background:rgba(7,12,28,.45);color:#fff;text-align:left;cursor:pointer;font:inherit;transition:border-color .3s,background .3s,transform .3s var(--soft)}
+.chip b{display:block;font:400 18px/1.2 var(--t)}.chip small{display:block;color:#8b98b2;font-size:13.5px;margin-top:4px}
+.chip i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(169,196,234,.5);position:relative;transition:border-color .3s}
+.chip i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:linear-gradient(135deg,#fff,#a9c4ea);transform:scale(0);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.chip:hover{border-color:rgba(220,232,250,.6);background:rgba(93,130,184,.14);transform:translateY(-2px)}
+.chip.sel{border-color:#fff;background:linear-gradient(135deg,rgba(169,196,234,.22),rgba(93,130,184,.1));box-shadow:0 0 0 1px #fff inset,0 16px 40px -20px rgba(169,196,234,.6)}
+.chip.sel i{border-color:#fff}.chip.sel i::after{transform:scale(1)}
+.q-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:8px;font:500 10.5px/1 var(--m);letter-spacing:.18em;text-transform:uppercase;color:#aab6cd}label.full{grid-column:1/-1}label em{text-transform:none;letter-spacing:0;font:400 12px var(--t);color:#6f7c97}
+input,select,textarea{font:400 16px/1.3 var(--t);color:#fff;background:rgba(7,12,28,.6);border:1px solid rgba(169,196,234,.24);border-radius:8px;padding:14px;min-height:52px;width:100%;transition:border-color .3s,box-shadow .3s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ciel);box-shadow:0 0 0 4px rgba(93,130,184,.25)}
+input.bad{border-color:#e98a8a;box-shadow:0 0 0 4px rgba(233,138,138,.18)}
+.q-err{min-height:22px;margin-top:14px;color:#f1a3a3;font-size:14px}
+.q.shake{animation:shake .45s}@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.q-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:8px}
+.q-nav .btn{margin-left:auto}
+.q-back{white-space:nowrap;background:none;border:0;color:#aab6cd;font:500 14px var(--t);min-height:48px;padding:0 4px;cursor:pointer;transition:color .3s,opacity .3s}.q-back:hover{color:#fff}
+.q-back[disabled]{opacity:0;pointer-events:none}
+.q-legal{display:block;margin-top:18px;color:#8b98b2;font-size:12.5px;line-height:1.5}.q-legal a{text-decoration:underline}
+.q-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:30px;background:linear-gradient(160deg,rgba(24,36,74,.98),rgba(10,16,36,.99));opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.q.sent .q-done{opacity:1;visibility:visible}
+.q-done svg{width:72px;height:72px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.q-done circle{stroke:var(--ciel);stroke-dasharray:170;stroke-dashoffset:170}.q-done path{stroke-dasharray:40;stroke-dashoffset:40}
+.q.sent .q-done circle{transition:stroke-dashoffset 1s var(--soft) .2s;stroke-dashoffset:0}.q.sent .q-done path{transition:stroke-dashoffset .6s var(--soft) .9s;stroke-dashoffset:0}
+.q-done h3{font:200 clamp(30px,3vw,42px)/1.1 var(--t)}.q-done p{color:#c3cde0}.q-done em{color:#8b98b2;font-size:13px}
+.est{border:0;padding:0;margin:0;display:grid}
+.est .row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(169,196,234,.14)}
+.est .row b{display:block;font-weight:500;font-size:15.5px}.est .row span{color:#8b98b2;font-size:13px}
+.est .dims{display:flex;align-items:center;gap:6px;margin-top:6px}
+.est .dims input{width:84px;min-height:40px;padding:8px 10px;font-size:15px}
+.stp{display:flex;align-items:center;gap:4px;flex:none}
+.stp button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(169,196,234,.35);background:rgba(7,12,28,.6);color:#fff;font:300 20px/1 var(--t);cursor:pointer;transition:background .25s,border-color .25s,transform .2s}
+.stp button:hover{background:var(--bleu);border-color:var(--bleu)}.stp button:active{transform:scale(.9)}
+.stp output{min-width:34px;text-align:center;font:300 22px/1 var(--t)}
+.est .tot{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;padding:18px;border-radius:8px;background:linear-gradient(160deg,rgba(169,196,234,.12),rgba(169,196,234,.03));box-shadow:inset 0 0 0 1px rgba(169,196,234,.22)}
+.est .tot strong{display:block;font:200 clamp(34px,3.4vw,46px)/1 var(--t);letter-spacing:-.02em;background:linear-gradient(100deg,#fff,#c9d7ee 45%,#fff 60%,#a9c4ea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.est .tot>div>span{color:#aab6cd;font-size:13px}
+.est .dims input::-webkit-inner-spin-button,.est .dims input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.est .dims input{-moz-appearance:textfield}
+.est .tot.bump strong{animation:bump .5s var(--e)}@keyframes bump{40%{transform:scale(1.06)}}
+.hint2{color:#8b98b2;font-size:12.5px;margin-top:10px}
+footer{padding:46px 0 40px;background:#04070f;color:#8b98b2;font-size:14px}
+footer{padding:clamp(60px,8vw,110px) 0 40px}
+footer .w{display:flex;flex-direction:column;align-items:center;gap:clamp(30px,4vw,50px)}footer img.big{height:auto;width:min(760px,86vw)}
+/* Tag « Propulsé par EMD Média » — même design que la Base Plein Air et fringlace.com */
+.emd-credit{display:inline-flex;align-items:center;gap:10px;margin-top:4px;opacity:.6;transition:opacity .25s;font-family:"Inter",var(--t)}
+.emd-credit:hover{opacity:1}
+.emd-credit__label{color:rgba(255,255,255,.5);font-size:.74rem;font-weight:500}
+.emd-credit__name{font-weight:800;font-size:1rem;letter-spacing:-.02em;background:linear-gradient(135deg,#ffffff 0%,#5DAE3B 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.emd-credit__name sup{font-size:8px;-webkit-text-fill-color:#ffffff;vertical-align:super;font-weight:800}
+footer .fl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px;padding-top:26px;border-top:1px solid rgba(169,196,234,.15);width:100%}footer a:hover{color:#fff}
+
+@media (max-width:820px){
+  .w{width:min(1240px,100% - 36px)}
+  header img{height:44px}header.scrolled img{height:40px}
+  .veil{background:linear-gradient(180deg,rgba(7,12,28,.55),transparent 12%,transparent 36%,rgba(7,12,28,.82) 47%,rgba(7,12,28,.9))}
+  .say .mono{white-space:normal;letter-spacing:.16em}
+  .say .lnk{display:none}
+  .btn{white-space:nowrap}.say .btn{padding-left:22px;font-size:13.5px}
+  .say{left:50%;width:calc(100% - 36px);bottom:max(84px,10svh)}
+  .say>div.mid{top:auto;bottom:0;transform:none}
+  .say h1,.say h2{font-size:clamp(34px,10.5vw,46px);margin:14px 0 12px}
+  .say .num{font-size:clamp(86px,27vw,120px)}
+  .say .brand{--h:min(17vw,80px);margin-bottom:8px}
+  .say p{font-size:15.5px}
+  .prog{left:18px;right:18px;bottom:30px;gap:10px}.prog .mono{font-size:10px;letter-spacing:.14em}
+  .hint{display:none}
+  .panes-h{display:block}.panes-h .lead{margin-top:16px}
+  .panes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:68svh;margin:0 -18px;padding:10px;gap:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.panes::-webkit-scrollbar{display:none}
+  .pane{flex:0 0 80%;scroll-snap-align:center}
+  .pane .img{background-size:auto 118%}
+  .aa .top,.devis .w,.pose-h{grid-template-columns:1fr}
+  .pose-h{gap:16px}
+  .cut-ui{position:static;padding:14px 10px 16px}.zone{top:12px;font-size:10px}.zone.l{left:12px}.zone.r{right:12px}
+  .sw button{font-size:12px;padding:0 12px}
+  .legend{grid-template-columns:1fr;font-size:14.5px}
+  .steps3,.faq2{grid-template-columns:1fr}.steps3{gap:30px}
+  .cmp{aspect-ratio:4/5}
+  .q-wrap{grid-template-columns:1fr}.q-side{position:static}.q-sum{display:none}.q-vis{aspect-ratio:16/9}
+  .q-fields,.chips.two{grid-template-columns:1fr}.est .dims input{width:72px}
+  .q-nav{gap:8px}.q-nav .btn{padding-left:18px;gap:10px;font-size:13.5px;min-height:54px}.q-nav .btn i{width:34px;height:34px}
+}
+</style>
+</head>
+<body>
+<div data-top style="position:absolute;top:0;height:60px;width:1px"></div>
+<header data-head>
+  <div class="w">
+    <a href="#" aria-label="Vitrovex, accueil"><img src="img/logo-vitrovex-clair.png" alt="Vitrovex — Pellicules architecturales" width="924" height="236"></a>
+    <a class="btn sm" href="#soumission"><span>Soumission</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+  </div>
+</header>
+
+<main>
+<div class="scrolly" id="haut">
+<section class="hero" aria-label="La pellicule miroir se pose sur les fenêtres, puis on entre dans la pièce">
+  <canvas id="seq" role="img" aria-label="Une maison moderne dont les fenêtres deviennent des miroirs à mesure que la pellicule se pose"></canvas>
+  <img class="inside" id="inside" src="img/interieur.jpg" alt="Vue de l’intérieur : à travers la pellicule, le jardin et le ciel restent bien visibles">
+  <div class="flash" id="flash"></div>
+  <div class="veil" id="veil"></div>
+  <div class="say">
+    <div><div class="brand fx" style="--fd:.05s" role="img" aria-label="Vitrovex — Pellicules architecturales"><canvas id="logo3d" aria-hidden="true"></canvas><img class="mot" src="img/logo-mot-clair.png" alt="" width="1378" height="472"><img class="plat" src="img/logo-vitrovex-clair.png" alt="" width="1848" height="472"></div><h1 data-split>Vos fenêtres<br><b>montrent tout.</b></h1><p class="fx">Défilez : la pellicule Vitrovex se pose sous vos yeux.</p></div>
+    <div class="mid"><p class="mono" style="color:var(--ciel)"><span class="kx">Côté rue</span></p><h2 data-split>Dehors ne voit<br><b>que le ciel.</b></h2><p class="fx">Votre intérieur disparaît derrière le reflet. Et environ 80&nbsp;% de la chaleur reste dehors.</p></div>
+    <div><p class="mono" style="color:var(--ciel)"><span class="kx">Côté salon</span></p><h2 data-split>De l’intérieur,<br><b>vous voyez tout.</b></h2><p class="fx">La vue reste entière. Seuls les regards restent dehors.</p>
+      <div class="cta fx" style="--fd:.45s"><a class="btn hot" href="#soumission"><span>Demander ma soumission</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="lnk" href="#avant-apres"><span>Voir l’avant / après</span></a></div></div>
+  </div>
+  <div class="prog" aria-hidden="true">
+    <span class="mono on">Rue</span>
+    <div class="bar"><span class="ticks"><i style="left:46%"></i></span><i></i><b></b></div>
+    <span class="mono">Salon</span>
+  </div>
+  <div class="hint mono" id="hint">Défilez</div>
+  <div class="loading" id="loading"><img src="img/logo-vitrovex-clair.png" alt="" width="924" height="236"><div><i></i></div></div>
+</section>
+</div>
+
+<div class="flow">
+<section class="s" aria-label="Ce que fait la pellicule" style="padding-top:clamp(64px,8vw,110px)">
+  <div class="w">
+    <div class="panes-h" data-r><h2 class="t" data-split>Une pellicule.<br><b>Trois effets.</b></h2><p class="lead" style="max-width:34ch">Posée directement sur le verre, elle change ce que la rue voit, la chaleur qui entre, mais jamais votre vue.</p></div>
+    <div class="panes">
+      <article class="pane" data-r><div class="img"></div><div class="film"></div><div class="shade"></div><span class="n mono">01</span>
+        <div class="txt"><p class="mono"><span class="kx">Intimité</span></p><strong class="chrome">Miroir</strong><p>De la rue, vos fenêtres renvoient le ciel. Votre intérieur reste à vous.</p></div></article>
+      <article class="pane" data-r style="--d:.18s"><div class="img"></div><div class="heat"></div><div class="film"></div><div class="shade"></div><span class="n mono">02</span>
+        <div class="txt"><p class="mono"><span class="kx">Chaleur</span></p><strong>−<span data-count="80">80</span> %</strong><p>Environ 80&nbsp;% de chaleur en moins par la fenêtre, selon la pellicule et le vitrage.</p></div></article>
+      <article class="pane" data-r style="--d:.36s"><div class="img"></div><div class="film"></div><div class="shade"></div><span class="n mono">03</span>
+        <div class="txt"><p class="mono"><span class="kx">Vue</span></p><strong>Intacte</strong><p>De l’intérieur, on voit toujours dehors. Rien ne change pour vous.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="s aa" id="avant-apres" style="padding-top:0">
+  <div class="w">
+    <div class="top">
+      <h2 class="t" data-r data-split>Avant, après.<br><b>Une seule pellicule.</b></h2>
+      <p class="lead" data-r style="--d:.1s">Glissez la ligne : à gauche la vitre nue, à droite la même vitre avec la pellicule réfléchissante Vitrovex.</p>
+    </div>
+    <div class="cmp" data-compare data-start="85" data-demo="40" data-r>
+      <img src="img/avant.jpg" alt="Façade avant la pose : on voit l’intérieur par les fenêtres" loading="lazy">
+      <img class="apres" src="img/apres.jpg" alt="Même façade après la pose : les fenêtres reflètent le ciel" loading="lazy">
+      <span class="tag l mono">Avant</span><span class="tag r mono">Après</span>
+      <div class="ln"></div>
+      <div class="knob" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7l-6 6 6 6M17 7l6 6-6 6"/></svg></div>
+      <input type="range" min="0" max="100" value="85" aria-label="Comparer avant et après la pose">
+    </div>
+    <p class="note">Visuel de présentation généré par IA. Les photos de vos réalisations le remplaceront.</p>
+  </div>
+</section>
+
+<section class="s pose" id="pose">
+  <div class="w">
+    <div class="pose-h">
+      <div data-r><p class="mono" style="color:var(--ciel)"><span class="kx">La pose</span></p><h2 class="t" data-split style="margin-top:20px">Posée dedans ou dehors.<br><b>Toujours miroir côté rue.</b></h2></div>
+      <p class="lead" data-r style="--d:.12s">Selon votre type de fenêtre, on colle la pellicule sur la vitre côté salon ou côté rue. Vous n’avez rien à choisir : on s’en occupe.</p>
+    </div>
+
+    <ol class="steps3">
+      <li><span class="num" data-n="01" aria-hidden="true">01</span><h3>Vous décrivez vos fenêtres</h3><p>Quelques lignes suffisent pour démarrer la soumission.</p></li>
+      <li><span class="num" data-n="02" aria-hidden="true">02</span><h3>On choisit le bon côté</h3><p>Intérieur ou extérieur, selon votre vitrage.</p></li>
+      <li><span class="num" data-n="03" aria-hidden="true">03</span><h3>On pose la pellicule</h3><p>Directement sur le verre. Vos fenêtres restent en place.</p></li>
+    </ol>
+
+    <div class="faq2" data-r>
+      <details><summary>Est-ce que je vois encore dehors ?</summary><p>Oui. De l’intérieur, on voit toujours à l’extérieur. C’est de la rue que la fenêtre devient un miroir.</p></details>
+      <details><summary>Faut-il changer mes fenêtres ?</summary><p>Non. La pellicule s’applique sur le verre existant.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="s devis" id="soumission">
+  <div class="bg" aria-hidden="true" data-par="70"></div>
+  <div class="w q-wrap">
+    <aside class="q-side" data-r>
+      <p class="mono" style="color:var(--ciel)"><span class="kx">Soumission</span></p>
+      <h2 class="t" data-split style="margin:18px 0 26px">Vos fenêtres,<br><b>côté miroir.</b></h2>
+      <div class="q-vis" id="qvis" aria-hidden="true">
+        <img src="img/avant.jpg" alt=""><img class="ap" src="img/apres.jpg" alt=""><i class="edge"></i>
+        <span class="mono q-pct"><span id="qpct">0</span> % de la pellicule posée</span>
+      </div>
+      <ul class="q-sum">
+        <li data-k="besoin"><span class="mono">Besoin</span><b>—</b></li>
+        <li data-k="type"><span class="mono">Bâtiment</span><b>—</b></li>
+        <li data-k="fen"><span class="mono">Vitrage</span><b>—</b></li>
+      </ul>
+    </aside>
+
+    <form class="q" id="q" novalidate data-r style="--d:.12s">
+      <div class="q-top"><span class="mono">Étape <b id="qn">1</b> sur 4</span><div class="q-bar"><i></i></div></div>
+      <div class="q-steps">
+        <fieldset class="q-step on" data-step="1">
+          <legend>Qu’est-ce qui vous dérange&nbsp;?</legend>
+          <div class="chips" data-name="besoin">
+            <button type="button" class="chip" data-v="Les regards de la rue"><span><b>Les regards</b><small>On voit chez moi depuis la rue</small></span><i></i></button>
+            <button type="button" class="chip" data-v="La chaleur du soleil"><span><b>La chaleur</b><small>Le soleil chauffe mes pièces</small></span><i></i></button>
+            <button type="button" class="chip" data-v="Les regards et la chaleur"><span><b>Les deux</b><small>Intimité et fraîcheur</small></span><i></i></button>
+          </div>
+          <input type="hidden" name="besoin">
+        </fieldset>
+        <fieldset class="q-step" data-step="2">
+          <legend>Pour quel bâtiment&nbsp;?</legend>
+          <div class="chips two" data-name="type">
+            <button type="button" class="chip" data-v="Maison"><span><b>Maison</b></span><i></i></button>
+            <button type="button" class="chip" data-v="Commerce"><span><b>Commerce</b></span><i></i></button>
+            <button type="button" class="chip" data-v="Bureau"><span><b>Bureau</b></span><i></i></button>
+            <button type="button" class="chip" data-v="Autre"><span><b>Autre</b></span><i></i></button>
+          </div>
+          <input type="hidden" name="type">
+        </fieldset>
+        <fieldset class="q-step" data-step="3">
+          <legend>Combien de fenêtres&nbsp;?</legend>
+          <fieldset class="est" id="est">
+        
+        <div class="row" data-a="12"><div><b>Fenêtre standard</b><span>≈ 3 × 4 pi</span></div><div class="stp"><button type="button" data-d="-1" aria-label="Retirer une fenêtre standard">−</button><output>0</output><button type="button" data-d="1" aria-label="Ajouter une fenêtre standard">+</button></div></div>
+        <div class="row" data-a="25"><div><b>Grande fenêtre</b><span>≈ 5 × 5 pi</span></div><div class="stp"><button type="button" data-d="-1" aria-label="Retirer une grande fenêtre">−</button><output>0</output><button type="button" data-d="1" aria-label="Ajouter une grande fenêtre">+</button></div></div>
+        <div class="row" data-a="42"><div><b>Porte-patio</b><span>≈ 6 × 7 pi</span></div><div class="stp"><button type="button" data-d="-1" aria-label="Retirer une porte-patio">−</button><output>0</output><button type="button" data-d="1" aria-label="Ajouter une porte-patio">+</button></div></div>
+        <div class="row cus" data-a="0"><div><b>Sur mesure</b><span class="dims"><input type="number" inputmode="numeric" min="0" placeholder="Largeur" aria-label="Largeur en pouces" id="cw"> × <input type="number" inputmode="numeric" min="0" placeholder="Hauteur" aria-label="Hauteur en pouces" id="ch"> po</span></div><div class="stp"><button type="button" data-d="-1" aria-label="Retirer une fenêtre sur mesure">−</button><output>0</output><button type="button" data-d="1" aria-label="Ajouter une fenêtre sur mesure">+</button></div></div>
+        <div class="tot" aria-live="polite"><div><strong id="eN">0</strong><span>fenêtres</span></div><div><strong>≈ <span id="eA">0</span></strong><span>pi² de vitrage</span></div></div>
+        <p class="hint2">Une estimation pour démarrer. Le prix exact suit dans votre soumission.</p>
+        <input type="hidden" name="estimation" id="eH">
+      </fieldset>
+        </fieldset>
+        <fieldset class="q-step" data-step="4">
+          <legend>Où vous joindre&nbsp;?</legend>
+          <div class="q-fields">
+            <label>Nom<input name="nom" autocomplete="name" required></label>
+            <label>Téléphone<input name="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+            <label class="full">Courriel<input name="courriel" type="email" autocomplete="email" required></label>
+            <label class="full">Un détail à ajouter&nbsp;? <em>(facultatif)</em><textarea name="message" rows="2" placeholder="Pièces concernées, orientation, échéance…"></textarea></label>
+          </div>
+        </fieldset>
+      </div>
+      <p class="q-err" id="qerr" role="alert"></p>
+      <div class="q-nav">
+        <button type="button" class="q-back" id="qback">← Retour</button>
+        <button type="button" class="btn hot" id="qnext"><span>Continuer</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></button>
+        <button type="submit" class="btn hot" id="qsend" hidden><span>Envoyer ma demande</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></button>
+      </div>
+      <small class="q-legal">En envoyant ce formulaire, vous acceptez que Vitrovex utilise ces renseignements uniquement pour répondre à votre demande. <a href="confidentialite.html">Politique de confidentialité</a>.</small>
+      <div class="q-done" id="qdone" role="status" tabindex="-1">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><path d="M18 31l8 8 16-17"/></svg>
+        <h3>Demande prête&nbsp;!</h3>
+        <p>Merci. Vitrovex vous revient avec une soumission.<br><em>Démonstration : aucun message n’a été envoyé.</em></p>
+        <button type="button" class="q-back" id="qagain">Recommencer</button>
+      </div>
+    </form>
+  </div>
+</section>
+</div>
+</main>
+
+<footer><div class="w"><img class="big" src="img/logo-vitrovex-clair.png" alt="Vitrovex — Pellicules architecturales" width="924" height="236"><div class="fl"><span>Pellicules miroir pour fenêtres</span><a href="#haut">Retour en haut</a><a href="confidentialite.html">Politique de confidentialité</a></div><a class="emd-credit" href="https://emdmedia.ca" target="_blank" rel="noopener noreferrer"><span class="emd-credit__label">Propulsé par</span><span class="emd-credit__name">EMD Média<sup>TM</sup></span></a></div></footer>
+
+<script>
+/* ===== Au chargement et au rafraîchissement : toujours en haut, sur la scène d'ouverture ===== */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+scrollTo(0, 0); addEventListener('load', () => scrollTo(0, 0));
+addEventListener('pageshow', (e) => { if (e.persisted) scrollTo(0, 0); });
+
+/* ===== Découpe des titres en mots (garde <b> et <br>) ===== */
+document.querySelectorAll('[data-split]').forEach((el) => {
+  let i = 0;
+  const walk = (node) => [...node.childNodes].forEach((n) => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.append(' '); return; }
+        const o = document.createElement('span'); o.className = 'wd';
+        const k = document.createElement('span'); k.textContent = w; k.style.setProperty('--i', i++); o.append(k); frag.append(o);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+  });
+  walk(el);
+});
+
+/* ===== Le haut de page suit le défilement : pose de la pellicule, puis entrée dans la pièce ===== */
+(() => {
+  const N = 106, FILM = 0.46, IN0 = 0.5, IN1 = 0.9;   /* 0 → 0,46 : la pellicule se pose ; 0,5 → 0,9 : on entre ; ensuite le salon reste */
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wrap = document.querySelector('.scrolly'), cv = document.getElementById('seq'), cx = cv.getContext('2d');
+  const inside = document.getElementById('inside'), flash = document.getElementById('flash'), veil = document.getElementById('veil');
+  const small = innerWidth < 820, dir = small ? 'frames/m/' : 'frames/d/';
+  const imgs = new Array(N); let loaded = 0, shown = -1;
+  const says = [...document.querySelectorAll('.say>div')], prog = document.querySelector('.prog'), bar = prog.querySelector('.bar'), ends = prog.querySelectorAll(':scope>span'), hint = document.getElementById('hint'), load = document.getElementById('loading');
+  const cl = (x) => Math.max(0, Math.min(1, x)), ease = (k) => k * k * (3 - 2 * k);
+
+  const draw = (f) => {
+    let im = imgs[f];
+    if (!im) { for (let k = 1; k < N && !im; k++) im = imgs[f - k] || imgs[f + k]; }
+    if (!im || f === shown) return; shown = f;
+    const W = cv.width, H = cv.height;
+    if (small) {
+      const w = W * 1.18, h = w * im.height / im.width, top = H * 0.085;
+      cx.fillStyle = '#070c1c'; cx.fillRect(0, 0, W, H); cx.drawImage(im, (W - w) / 2, top, w, h);
+      const g = cx.createLinearGradient(0, top + h * 0.6, 0, top + h); g.addColorStop(0, 'rgba(7,12,28,0)'); g.addColorStop(1, '#070c1c');
+      cx.fillStyle = g; cx.fillRect(0, top + h * 0.6, W, h * 0.4 + 2);
+    } else { const s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s; cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); }
+  };
+  const size = () => { const d = Math.min(devicePixelRatio, 2); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; shown = -1; render(true); };
+
+  let target = 0, cur = 0, step = -1;
+  const read = () => { const r = wrap.getBoundingClientRect(), run = wrap.offsetHeight - innerHeight; target = cl(-r.top / run); };
+  const render = (force) => {
+    const p = cur, film = cl(p / FILM), enter = cl((p - IN0) / (IN1 - IN0));
+    draw(Math.round(ease(film) * (N - 1)));
+    /* on traverse la vitre : la façade grossit, un éclat, puis le salon */
+    const io = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+    const zi = io(cl(enter / 0.8)), fi = io(cl((enter - 0.18) / 0.62));
+    cv.style.transform = `scale(${1 + zi * (small ? 1.1 : 1.35)})`;
+    cv.style.opacity = 1 - fi;
+    inside.style.opacity = fi; inside.style.transform = `scale(${1.22 - 0.22 * io(cl((enter - 0.18) / 0.82))})`;
+    flash.style.opacity = Math.max(0, 1 - Math.abs(enter - 0.45) / 0.3) * 0.45;
+    veil.style.opacity = small ? 1 : 0.75 + 0.25 * (1 - fi);
+    bar.style.setProperty('--k', p);
+    const n = p < 0.4 ? 0 : p < 0.66 ? 1 : 2;      /* le texte change quand la pellicule est posée, pas pendant */
+    if (n !== step || force) { step = n; says.forEach((e, j) => e.classList.toggle('on', j === n)); ends[0].classList.toggle('on', n < 2); ends[1].classList.toggle('on', n === 2); }
+    hint.style.opacity = p < 0.03 ? 1 : 0;
+  };
+  const tick = () => {
+    const d = target - cur;
+    cur = Math.abs(d) < 0.0003 || rm ? target : cur + d * 0.24;   /* lissage : suit le défilement sans saccade */
+    render(false);
+    requestAnimationFrame(tick);
+  };
+  addEventListener('scroll', read, { passive: true }); addEventListener('resize', () => { read(); size(); });
+
+  /* chargement : première image d'abord, puis le reste, décodé en ImageBitmap (Safari) */
+  const get = (i) => new Promise((ok) => { const im = new Image(); im.src = dir + String(i + 1).padStart(3, '0') + '.jpg';
+    im.decode().then(() => (window.createImageBitmap ? createImageBitmap(im) : im)).then((b) => { imgs[i] = b; loaded++; load.style.setProperty('--l', loaded / N); ok(); }).catch(ok); });
+  get(0).then(() => { size(); read(); load.classList.add('done'); step = -1; setTimeout(() => requestAnimationFrame(tick), 250); const rest = []; for (let i = 1; i < N; i++) rest.push(i);
+    (async () => { while (rest.length) await Promise.all(rest.splice(0, 8).map(get)); shown = -1; })(); });
+  new ResizeObserver(size).observe(cv);
+  window.__hero = { set: (p) => { const run = wrap.offsetHeight - innerHeight; scrollTo(0, wrap.offsetTop + p * run); } };
+
+  /* ===== Gros swipe contrôlé : 1 geste = début → milieu, 1 geste = milieu → salon ; sortie libre après ===== */
+  const STOPS = [0, 0.5, 1];
+  const posOf = (k) => wrap.offsetTop + STOPS[k] * (wrap.offsetHeight - innerHeight);
+  const end = () => posOf(2);
+  let busy = false, swallowTo = 0, raf = 0;
+  const now = () => performance.now();
+  let ht = 0;
+  const hush = (ms = 220) => { swallowTo = Math.max(swallowTo, now() + ms); clearTimeout(ht); ht = setTimeout(() => sync(), swallowTo - now() + 30); };
+  const inZone = (dir) => { const y = scrollY, e = end();
+    return dir > 0 ? y < e - 2 : y > posOf(0) + 2 && y <= e + 2; };
+  const nextStop = (dir) => { const y = scrollY;
+    if (dir > 0) { for (let k = 0; k < STOPS.length; k++) if (posOf(k) > y + 2) return k; return 2; }
+    for (let k = STOPS.length - 1; k >= 0; k--) if (posOf(k) < y - 2) return k; return 0; };
+  const glide = (k) => {
+    const a = scrollY, b = posOf(k), d = rm ? 1 : Math.min(1050, 520 + Math.abs(b - a) * 0.4), t0 = now();
+    busy = true; cancelAnimationFrame(raf);
+    const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const fr = () => { const x = Math.min(1, (now() - t0) / d); scrollTo(0, a + (b - a) * io(x)); read();
+      if (x < 1) raf = requestAnimationFrame(fr); else { busy = false; hush(260); sync(); } };
+    raf = requestAnimationFrame(fr);
+  };
+  const onWheel = (e) => {
+    if (e.ctrlKey) return; const dir = Math.sign(e.deltaY); if (!dir) return;
+    if (!busy && now() < swallowTo) { e.preventDefault(); hush(); return; }   /* fin d'élan, même à la sortie de la scène */
+    if (!busy && !inZone(dir)) return;
+    e.preventDefault();
+    if (busy || now() < swallowTo) { hush(); return; }   /* l'élan d'un gros swipe est avalé */
+    if (Math.abs(e.deltaY) < 3) return;
+    hush(); glide(fromBelow && dir < 0 ? 2 : nextStop(dir)); fromBelow = false;
+  };
+  let ty = 0, fired = false;
+  const onStart = (e) => { ty = e.touches[0].clientY; fired = false; };
+  const onMove = (e) => {
+    const dy = ty - e.touches[0].clientY, dir = Math.sign(dy); if (!dir) return;
+    if (!busy && !fired && now() < swallowTo && e.cancelable) { e.preventDefault(); return; }
+    if (!busy && !fired && !inZone(dir)) return;
+    if (e.cancelable) e.preventDefault();
+    if (!fired && !busy && Math.abs(dy) > 24) { fired = true; glide(fromBelow && dir < 0 ? 2 : nextStop(dir)); fromBelow = false; }
+  };
+  /* Le contrôle n'est branché que dans la scène : en bas de la scène et plus loin, Safari défile librement */
+  let on = false, fromBelow = false, prevY = scrollY;
+  const sync = () => {
+    const want = busy || now() < swallowTo || scrollY < end() - 2, was = prevY;
+    if (scrollY > end() + innerHeight * 0.25) prevY = 1;
+    if (want === on) return; on = want;
+    /* retour depuis le bas de la page (pas un simple petit geste depuis l'arrêt du salon) : on s'arrête d'abord au salon */
+    if (on && !busy) { fromBelow = was === 1; prevY = 0; }
+    const f = on ? addEventListener : removeEventListener;
+    f('wheel', onWheel, { passive: false }); f('touchstart', onStart, { passive: true }); f('touchmove', onMove, { passive: false });
+  };
+  addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+  addEventListener('keydown', (e) => {
+    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const dir = ['ArrowDown', 'PageDown', ' '].includes(e.key) ? 1 : ['ArrowUp', 'PageUp'].includes(e.key) ? -1 : 0;
+    if (!dir || !inZone(dir)) return; e.preventDefault(); if (!busy) glide(nextStop(dir));
+  });
+})();
+
+/* ===== Coupe de fenêtre : pose intérieure / extérieure ===== */
+(() => { const c = document.getElementById('cut'); if (!c) return; const bs = c.querySelectorAll('.sw button'); let auto = true, t = 0;
+  const go = (v) => { c.dataset.side = v; bs.forEach((b) => b.setAttribute('aria-pressed', b.dataset.s === v)); };
+  bs.forEach((b) => b.addEventListener('click', () => { auto = false; go(b.dataset.s); }));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver((es) => { clearInterval(t); if (es[0].isIntersecting && auto) t = setInterval(() => auto && go(c.dataset.side === 'int' ? 'ext' : 'int'), 3200); }, { threshold: 0.4 }).observe(c);
+})();
+
+/* ===== Estimation : nombre de fenêtres et surface de vitrage ===== */
+(() => { const est = document.getElementById('est'); if (!est) return;
+  const rows = [...est.querySelectorAll('.row')], cw = document.getElementById('cw'), ch = document.getElementById('ch'), tot = est.querySelector('.tot');
+  const eN = document.getElementById('eN'), eA = document.getElementById('eA'), eH = document.getElementById('eH');
+  let shownN = 0, shownA = 0, raf = 0;
+  const calc = () => {
+    let n = 0, a = 0; const parts = [];
+    rows.forEach((r) => { const q = +r.querySelector('output').value || 0; let s = +r.dataset.a;
+      if (r.classList.contains('cus')) s = ((+cw.value || 0) * (+ch.value || 0)) / 144;
+      n += q; a += q * s; if (q) parts.push(q + ' × ' + r.querySelector('b').textContent + (r.classList.contains('cus') ? ' (' + (cw.value || '?') + ' × ' + (ch.value || '?') + ' po)' : '')); });
+    eH.value = parts.join(', ') + (parts.length ? ' — ≈ ' + Math.round(a) + ' pi²' : '');
+    const n0 = shownN, a0 = shownA, t0 = performance.now(); cancelAnimationFrame(raf);
+    const fr = (t) => { const k = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - k, 3); shownN = n0 + (n - n0) * e; shownA = a0 + (a - a0) * e;
+      eN.textContent = Math.round(shownN); eA.textContent = Math.round(shownA); if (k < 1) raf = requestAnimationFrame(fr); };
+    raf = requestAnimationFrame(fr); tot.classList.remove('bump'); void tot.offsetWidth; tot.classList.add('bump');
+  };
+  rows.forEach((r) => r.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { const o = r.querySelector('output'); o.value = o.textContent = Math.max(0, Math.min(99, (+o.textContent || 0) + +b.dataset.d)); calc(); })));
+  [cw, ch].forEach((i) => i.addEventListener('input', calc));
+})();
+
+/* ===== Étapes : remplissage au rythme du défilement ===== */
+(() => { const lis = [...document.querySelectorAll('.steps3 li')]; if (!lis.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let vis = false; new IntersectionObserver((es) => { vis = es[0].isIntersecting; }, { rootMargin: '10% 0px' }).observe(lis[0].parentNode);
+  const cur = lis.map(() => 0);
+  const loop = () => { if (vis) { const vh = innerHeight, mob = innerWidth < 820;
+      lis.forEach((li, i) => { const r = li.getBoundingClientRect();
+        const start = vh * 0.9 - (mob ? 0 : i * vh * 0.12), t = Math.max(0, Math.min(1, (start - r.top) / (vh * 0.32)));
+        cur[i] += (t - cur[i]) * 0.12; li.style.setProperty('--f', cur[i].toFixed(3)); }); }
+    requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+})();
+
+/* ===== Soumission guidée : 4 étapes, la pellicule se pose sur l'image à mesure ===== */
+(() => { const f = document.getElementById('q'); if (!f) return;
+  const steps = [...f.querySelectorAll('.q-step')], N = steps.length, vis = document.getElementById('qvis'), pct = document.getElementById('qpct');
+  const next = document.getElementById('qnext'), send = document.getElementById('qsend'), back = document.getElementById('qback'), err = document.getElementById('qerr');
+  const sum = (k, v) => { const li = document.querySelector(`.q-sum li[data-k="${k}"]`); if (!li) return; const b = li.querySelector('b'); if (b.textContent !== v) { b.textContent = v; li.classList.remove('set'); void li.offsetWidth; li.classList.add('set'); } };
+  let i = 0, shownPct = 0, praf = 0;
+  const setK = (k) => { vis.style.setProperty('--k', k); f.style.setProperty('--k', Math.max(.25, (i + 1) / N));
+    const to = Math.round(k * 100), from = shownPct, t0 = performance.now(); cancelAnimationFrame(praf);
+    const fr = (t) => { const e = Math.min(1, (t - t0) / 1100); shownPct = from + (to - from) * (1 - Math.pow(1 - e, 3)); pct.textContent = Math.round(shownPct); if (e < 1) praf = requestAnimationFrame(fr); }; praf = requestAnimationFrame(fr); };
+  const show = (j, dir = 1) => {
+    steps[i].classList.remove('on'); i = Math.max(0, Math.min(N - 1, j));
+    steps[i].classList.toggle('back', dir < 0); steps[i].classList.add('on');
+    document.getElementById('qn').textContent = i + 1; back.disabled = i === 0;
+    next.hidden = i === N - 1; send.hidden = i !== N - 1; err.textContent = '';
+    if (dir && f.getBoundingClientRect().top < 70) scrollTo({ top: scrollY + f.getBoundingClientRect().top - 90, behavior: 'smooth' });
+    setK(i / N); const first = steps[i].querySelector('.chip.sel, .chip, input'); if (first && dir) setTimeout(() => first.focus({ preventScroll: true }), 300);
+  };
+  const fail = (m) => { err.textContent = m; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); };
+  const ok = () => {
+    const st = steps[i];
+    if (st.querySelector('.chips') && !st.querySelector('input[type=hidden]').value) { fail('Choisissez une option pour continuer.'); return false; }
+    if (i === N - 1) { let good = true; st.querySelectorAll('input[required]').forEach((inp) => { const v = inp.type === 'email' ? /^\S+@\S+\.\S+$/.test(inp.value) : inp.value.trim(); inp.classList.toggle('bad', !v); if (!v) good = false; });
+      if (!good) { fail('Indiquez votre nom et un courriel valide.'); return false; } }
+    return true;
+  };
+  f.querySelectorAll('.chips').forEach((c) => c.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return;
+    c.querySelectorAll('.chip').forEach((x) => x.classList.toggle('sel', x === b)); c.parentNode.querySelector('input[type=hidden]').value = b.dataset.v;
+    sum(c.dataset.name, b.querySelector('b').textContent); err.textContent = '';
+    setTimeout(() => show(i + 1), 420); }));
+  next.addEventListener('click', () => { if (ok()) show(i + 1); });
+  back.addEventListener('click', () => show(i - 1, -1));
+  /* résumé du vitrage depuis l'estimation */
+  const eN = document.getElementById('eN'), eA = document.getElementById('eA');
+  new MutationObserver(() => { const n = +eN.textContent, a = +eA.textContent; sum('fen', n ? `${n} fenêtre${n > 1 ? 's' : ''} · ≈ ${a} pi²` : '—'); }).observe(eA, { childList: true, characterData: true, subtree: true });
+  f.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && i < N - 1) { e.preventDefault(); if (ok()) show(i + 1); } });
+  const clear = (e) => { if (e.target.classList) { e.target.classList.remove('bad'); if (!f.querySelector('.q-step.on input.bad')) err.textContent = ''; } };
+  f.addEventListener('input', clear); f.addEventListener('change', clear);
+  f.addEventListener('submit', (e) => { e.preventDefault(); if (!ok()) return; vis.style.setProperty('--done', 1); setK(1); f.classList.add('sent'); if (f.getBoundingClientRect().top < 70) scrollTo({ top: scrollY + f.getBoundingClientRect().top - 90, behavior: 'smooth' }); setTimeout(() => document.getElementById('qdone').focus({ preventScroll: true }), 300); });
+  document.getElementById('qagain').addEventListener('click', () => { f.reset(); f.querySelectorAll('.chip.sel').forEach((x) => x.classList.remove('sel')); f.querySelectorAll('input[type=hidden]').forEach((x) => x.value = '');
+    f.querySelectorAll('#est output').forEach((o) => { o.value = o.textContent = 0; }); ['besoin', 'type', 'fen'].forEach((k) => sum(k, '—')); f.classList.remove('sent'); vis.style.setProperty('--done', 0); show(0, -1); });
+  show(0, 0);
+})();
+
+/* ===== Jonctions de verre qui s'allument au passage ===== */
+(() => { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('lit'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
+  document.querySelectorAll('.flow>section').forEach((s) => io.observe(s)); })();
+
+/* ===== Mouvements doux au défilement : légère parallaxe des grands titres et visuels ===== */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = [...document.querySelectorAll('[data-par]')]; if (!els.length) return;
+  let vis = new Set();
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)), { rootMargin: '20% 0px' });
+  els.forEach((e) => io.observe(e));
+  const loop = () => { const vh = innerHeight; vis.forEach((e) => { const r = e.getBoundingClientRect(), k = (r.top + r.height / 2 - vh / 2) / vh; e.style.transform = `translate3d(0,${(k * (+e.dataset.par || 40)).toFixed(1)}px,0)`; }); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+})();
+</script>
+<script src="shared.js"></script>
+<script type="module">
+import { mountLogo3D } from './logo3d.js';
+const brand = document.querySelector('.say .brand'), cv = document.getElementById('logo3d'), first = document.querySelector('.say>div');
+const fail = () => brand.classList.add('no3d');
+try {
+  const l = mountLogo3D(cv, { onFail: fail });
+  if (l) new MutationObserver(() => first.classList.contains('on') ? l.start() : l.stop()).observe(first, { attributes: true, attributeFilter: ['class'] });
+} catch (e) { fail(); }
+</script>
+</body>
+</html>
